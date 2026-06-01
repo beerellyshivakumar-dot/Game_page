@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐔 CLUCK ATTACK — Catch The Chicken!</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+ 
+<!-- Cursor -->
+<div id="custom-cursor">🤠</div>
+ 
+<!-- Sky canvas (clouds, sun) -->
+<canvas id="sky-canvas"></canvas>
+ 
+<!-- Ground -->
+<div class="ground"></div>
+ 
+<!-- Barn -->
+<div class="barn">
+  <div class="barn-body">
+    <div class="barn-roof"></div>
+    <div class="barn-door"></div>
+    <div class="barn-window left"></div>
+    <div class="barn-window right"></div>
+  </div>
+</div>
+ 
+<!-- Farm Sign -->
+<div class="farm-sign">
+  <div class="sign-board">🐔 CLUCK FARM</div>
+  <div class="sign-post"></div>
+</div>
+ 
+<!-- HUD -->
+<div id="hud">
+  <div class="hud-item">
+    <div>
+      <div class="hud-label">Score</div>
+      <div class="hud-value" id="score-display">0</div>
+    </div>
+  </div>
+  <div class="hud-divider"></div>
+  <div class="hud-item">
+    <div>
+      <div class="hud-label">Time</div>
+      <div class="hud-value" id="timer-display">30</div>
+    </div>
+  </div>
+  <div class="hud-divider"></div>
+  <div class="hud-item">
+    <div>
+      <div class="hud-label">Level</div>
+      <div class="hud-value" id="level-display">1</div>
+    </div>
+  </div>
+  <div class="hud-divider"></div>
+  <div class="hud-item">
+    <div>
+      <div class="hud-label">Caught</div>
+      <div class="hud-value" id="caught-display">0🐔</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- Combo display -->
+<div id="combo-display"></div>
+ 
+<!-- Level banner -->
+<div id="level-banner">🎉 LEVEL UP!</div>
+ 
+<!-- Progress bar -->
+<div id="progress-bar-wrap"><div id="progress-bar" style="width:100%"></div></div>
+ 
+<!-- Decor -->
+<div class="decor" style="left:20%">🌻</div>
+<div class="decor" style="left:45%; animation-delay:.5s">🌸</div>
+<div class="decor" style="left:70%; animation-delay:1s">🌼</div>
+ 
+<!-- Start Screen -->
+<div class="screen" id="start-screen">
+  <div class="big-chicken">🐔</div>
+  <div class="game-title">CLUCK<br>ATTACK!</div>
+  <div class="game-subtitle">The silliest farm game ever 🐣</div>
+  <button class="btn btn-start" id="start-btn" onclick="startGame()">🥚 PLAY NOW!</button>
+  <div class="how-to">
+    <strong>How to play:</strong><br>
+    Click the <strong>runaway chickens</strong> 🐔 before time runs out!<br>
+    Grab <strong>power-ups</strong> for bonuses ⚡<br>
+    Each level gets <strong>faster & sillier</strong> 🤪
+  </div>
+</div>
+ 
+<!-- End Screen -->
+<div class="screen hidden" id="end-screen">
+  <div class="end-title" id="end-title">🐔 Game Over!</div>
+  <div class="end-score">
+    Final Score: <span id="final-score">0</span>
+    <div id="end-message" style="font-size:1rem;color:#666;margin-top:8px"></div>
+  </div>
+  <button class="btn btn-restart" onclick="restartGame()">🔄 Play Again!</button>
+</div>
+ 
+ 
+</body>
+</html>
